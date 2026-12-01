@@ -319,7 +319,7 @@ function dots(w){var n=Math.min(w.streak||0,3),s="";for(var i=0;i<3;i++)s+=i<n?"
 function initQueue(){Q=(D.words||[]).filter(function(w){return !w.known&&!doneToday(w)}).slice(0,10);TOTAL=Q.length}
 function remaining(){return Q.filter(function(w){return !w.known&&!doneToday(w)})}
 function wordsHtml(){
-  return '<h1 class="t">Слова</h1><div class="tabs" id="wtabs"><button data-w="learn" class="on">Вчу</button><button data-w="dict">Словник</button></div><div id="wlearn"></div><div id="wdict" hidden></div>';
+  return '<h1 class="t">Слова</h1><a class="btn" style="display:block;text-align:center;text-decoration:none;margin:0 0 12px" href="../trainer/?code='+encodeURIComponent(CODE)+'">Тренуватися в тренажері</a><div class="tabs" id="wtabs"><button data-w="learn" class="on">Вчу</button><button data-w="dict">Словник</button></div><div id="wlearn"></div><div id="wdict" hidden></div>';
 }
 function updateCounts(){
   var k=(D.words||[]).filter(function(w){return w.known}).length;
