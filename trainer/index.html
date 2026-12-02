@@ -984,7 +984,7 @@ let current = null, currentName = null;
 function buildShell() {
   const side = $('#side');
   side.replaceChildren(
-    h('div', { class: 'brand' }, h('div', { class: 'brand-mark' }, 'Aa'), h('div', null, 'Тренажер лексики', h('small', null, 'English B1–C1'))),
+    h('div', { class: 'brand' }, h('div', { class: 'brand-mark' }, 'Aa'), h('div', null, 'Тренажер лексики', h('small', null, 'English with Maryna'))),
     ...SIDE.flatMap(g => [
       g.group ? h('div', { class: 'nav-group' }, g.group) : null,
       ...g.items.map(n => h('button', { class: 'nav-item', type: 'button', dataset: { nav: n }, onclick: () => go(n) }, icon(ROUTES[n].icon, 20), ROUTES[n].title))
