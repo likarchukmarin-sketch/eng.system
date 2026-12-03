@@ -1483,7 +1483,7 @@
       var urls = [[board, 'дошка'], [chat, 'чат'], [mats, 'матеріали']];
       for (var i = 0; i < urls.length; i++) {
         var v = urls[i][0].value.trim();
-        if (v && !isHttpUrl(v)) { showErr(err, 'Посилання «' + urls[i][1] + '» має починатися з https://'); urls[i][0].focus(); return; }
+        if (v && !isHttpUrl(v) && !(i === 1 && /^viber:\/\/\S+$/i.test(v))) { showErr(err, 'Посилання «' + urls[i][1] + '» має починатися з https:// (для чату ще можна viber://)'); urls[i][0].focus(); return; }
       }
       var d = dur.value.trim(), dn = null;
       if (d) { dn = Number(d); if (!/^\d+$/.test(d) || dn < 10 || dn > 240) { showErr(err, 'Тривалість заняття: число хвилин від 10 до 240.'); dur.focus(); return; } }
@@ -1575,8 +1575,8 @@
     function row(label, value) { if (value == null || value === '') return; info.append(h('dt', { text: label }), h('dd', {}, value)); }
     row('Контакт', st.contact);
     row('Рівень', st.level);
-    function link(url, label) { return url ? (isHttpUrl(url) ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: label }) : h('span', { text: url })) : null; }
-    var links = [link(st.board_url, 'Дошка'), link(st.chat_url, 'Чат'), link(st.materials_url, 'Матеріали')].filter(Boolean);
+    function link(url, label) { return url ? (isHttpUrl(url) || /^viber:\/\/\S+$/i.test(url) ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: label }) : h('span', { text: url })) : null; }
+    var links = [link(st.board_url, 'Дошка'), link(st.chat_url, /^viber:/i.test(st.chat_url || '') ? 'Viber' : 'Чат'), link(st.materials_url, 'Матеріали')].filter(Boolean);
     if (links.length) row('Посилання', h('span', { class: 'links' }, links));
     row('День народження', st.birthday ? fmtDMY(st.birthday) : null);
     row('Початок занять', st.start_date ? fmtDMY(st.start_date) : null);
