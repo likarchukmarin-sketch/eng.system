@@ -468,11 +468,13 @@ function payHtml(){
   if(s.payment_details||s.payment_url){
     h+='<div class="card req" style="margin-top:12px"><b>Як оплатити</b>';
     if(s.payment_details)h+='<code>'+esc(s.payment_details)+'</code>';
-    h+='<div class="btns">'+(s.payment_details?'<button class="btn pri" id="copy">'+IC.copy+' Скопіювати реквізити</button>':'')+(s.payment_url?'<a class="btn'+(s.payment_details?'':' pri')+'" href="'+safeUrl(s.payment_url)+'" target="_blank" rel="noopener noreferrer">Оплатити за посиланням ↗</a>':'')+'</div></div>';
+    h+='<div class="btns">'+(s.payment_details?'<button class="btn pri" id="copy">'+IC.copy+' Скопіювати реквізити</button>':'')+(ibanOf(s.payment_details)?'<button class="btn" id="copyiban">'+IC.copy+' Скопіювати IBAN</button>':'')+(s.payment_url?'<a class="btn'+(s.payment_details?'':' pri')+'" href="'+safeUrl(s.payment_url)+'" target="_blank" rel="noopener noreferrer">Оплатити за посиланням ↗</a>':'')+'</div></div>';
   }
   return h;
 }
+function ibanOf(t){var m=String(t||"").match(/UA\d{27}/);return m?m[0]:""}
 function bindPay(){
+  if($("copyiban"))$("copyiban").onclick=function(){var t=ibanOf((D.student||{}).payment_details);try{navigator.clipboard.writeText(t).then(function(){toast("IBAN скопійовано")},function(){toast("Виділи й скопіюй вручну")})}catch(e){toast("Виділи й скопіюй вручну")}};
   if($("copy"))$("copy").onclick=function(){var t=(D.student||{}).payment_details||"";try{navigator.clipboard.writeText(t).then(function(){toast("Скопійовано")},function(){toast("Виділи й скопіюй вручну")})}catch(e){toast("Виділи й скопіюй вручну")}};
 }
 
