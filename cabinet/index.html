@@ -210,6 +210,56 @@ h1.t{font-size:36px}.hi h2{font-size:34px}
 .row .lk2{color:var(--link);font-weight:600}
 div.row,.row.static{cursor:default}
 .cf{width:10px;height:10px}
+
+/* ----- вкладки Уроки / Слова / Оплата: той самий стиль ----- */
+:root{--pri:#EDE7DA;--prit:#164A3A;--navbg:#24493B;--pillbg:#24493B;--icbg:#24493B;--icfg:#EDE7DA;--tagS:#24493B;--tagT:#EDE7DA}
+[data-theme="light"]{--pri:linear-gradient(170deg,#2E7A60,#1F5A47);--prit:#F5F0E6;--navbg:#1F5A47;--pillbg:#1F5A47;--icbg:#1F5A47;--icfg:#F5F0E6;--tagS:#E1ECE6;--tagT:#164A3A}
+h1.t{font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:-.01em;margin:2px 0 14px}
+.les b,.face .w,.face .tr,.sheet h3{font-family:var(--serif);font-weight:500}
+.les b{font-size:21px;line-height:1.15}
+.face .w{font-size:38px}
+.sr{background:var(--tile);border:1px solid var(--tb);box-shadow:var(--tsh)}
+.chip{background:var(--tile);border:1px solid var(--tb);color:var(--tt)}
+.chip.on{background:var(--pri);color:var(--prit);border-color:transparent}
+.tag{background:var(--tagS);color:var(--tagT);font-weight:600}
+.tabs{background:var(--tile);border:1px solid var(--tb);box-shadow:var(--tsh)}
+.tabs button{color:var(--tt)}
+.tabs button.on{background:var(--pri);color:var(--prit);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.btn.pri{background:var(--pri);color:var(--prit);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.btn:not(.pri){background:var(--tile);color:var(--tt);box-shadow:var(--tsh);border:1px solid var(--tb)}
+.btn{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.94)}
+.face{background:var(--tile);border:1px solid var(--tb);box-shadow:var(--tsh)}
+.bar{background:var(--ptrk)}.bar i{background:var(--pbar)}
+.pill{background:var(--tagS);color:var(--tagT);font-weight:600}
+.pill.w{background:var(--pk);color:var(--pki)}
+.req code{border:1px solid var(--tb)}
+.blk{background:var(--tile);border:1px solid var(--tb);box-shadow:var(--tsh);color:var(--tt)}
+.sheet h3{font-size:26px}
+
+/* ----- трохи кольору ----- */
+:root{--bl:#2B2024;--blb:#7A5656;--sg:#1B2E26;--sgb:#4F675B;--sd:#332B1A;--sdb:#7A6A3F;--tg1:#24493B;--tg1t:#EDE7DA;--tg2:#3A2326;--tg2t:#F1D3CE;--tg3:#3A3119;--tg3t:#F0DDA8}
+[data-theme="light"]{--bl:#F8E8E4;--blb:#D9B7B2;--sg:#E6F0EA;--sgb:#9FC2B2;--sd:#F5ECCF;--sdb:#D8C58A;--tg1:#E1ECE6;--tg1t:#164A3A;--tg2:#F6DDD8;--tg2t:#5E2C25;--tg3:#F3E6BE;--tg3t:#5C4710}
+.blk.c{background:var(--bl);border-color:var(--blb)}
+.blk.h{background:var(--sg);border-color:var(--sgb)}
+.blk.i{background:var(--sd);border-color:var(--sdb)}
+.blk small{font-weight:600}
+.tag.tc0{background:var(--tg1);color:var(--tg1t)}
+.tag.tc1{background:var(--tg2);color:var(--tg2t)}
+.tag.tc2{background:var(--tg3);color:var(--tg3t)}
+.dw{border-left-width:5px}
+.dw.n{border-left-color:var(--tb)}
+.dw.l{background:var(--sd);border-color:var(--sdb);border-left-color:#D9A441}
+.dw.k{background:var(--sg);border-color:var(--sgb);border-left-color:#4C9A78}
+.dw.l .pill{background:#F3E6BE;color:#5C4710}
+.dw.k .pill{background:#1F5A47;color:#F5F0E6}
+[data-theme="dark"] .dw.l .pill,:root:not([data-theme="light"]) .dw.l .pill{background:#3A3119;color:#F0DDA8}
+[data-theme="dark"] .dw.k .pill,:root:not([data-theme="light"]) .dw.k .pill{background:#2F6E56;color:#F5F0E6}
+.fc .face.back{background:var(--hero2);color:var(--herotx);border-color:transparent}
+.fc .face.back .ex,.fc .face.back .h{color:var(--herotx);opacity:.85}
+.fc .face.back .sp{background:var(--pk);color:var(--pki)}
+.req{border-top:4px solid var(--pk)}
+.pill.ok{background:#1F5A47;color:#F5F0E6}
 @media(prefers-reduced-motion:reduce){.cf{display:none}.hb,.t2{transition:none}}
 </style>
 </head>
@@ -299,8 +349,8 @@ function hasHw(l){return l.homework_text||(l.items||[]).some(function(i){return 
 function openSheet(id){
   var l=lessonById(id);if(!l)return;
   var h='<small>'+esc(dayLabel(l.starts_at))+'</small><h3>'+esc(l.topic||"Заняття")+'</h3>'+(l.grammar?'<p>'+esc(l.grammar)+'</p>':'<p></p>');
-  if(l.comment)h+='<div class="blk"><small>Коментар від Марини</small>'+esc(l.comment)+'</div>';
-  if(l.homework_text||l.homework_sent||l.homework_checked)h+='<div class="blk"><small>Домашнє · '+(l.homework_checked?"перевірено ✓":(l.homework_sent?"чекаємо на тебе":"завдання"))+'</small>'+(l.homework_text?esc(l.homework_text):"Дивись матеріали нижче")+'</div>';
+  if(l.comment)h+='<div class="blk c"><small>💬 Коментар від Марини</small>'+esc(l.comment)+'</div>';
+  if(l.homework_text||l.homework_sent||l.homework_checked)h+='<div class="blk h"><small>📝 Домашнє · '+(l.homework_checked?"перевірено ✓":(l.homework_sent?"чекаємо на тебе":"завдання"))+'</small>'+(l.homework_text?esc(l.homework_text):"Дивись матеріали нижче")+'</div>';
   var items=l.items||[];
   if(items.length){h+='<div class="btns">'+items.map(function(i,n){return '<a class="btn'+(n===0?" pri":"")+'" href="'+safeUrl(i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(i.title)+'</a>'}).join("")+'</div>'}
   var wc=(D.words||[]).filter(function(w){return w.lesson_id===l.id}).length;
@@ -410,7 +460,7 @@ function renderLessons(){
   var box=$("lessons");if(!box)return;
   var q=($("q").value||"").trim().toLowerCase();
   var r=LV.filter(function(l){return (!q||lesHay(l).indexOf(q)>-1)&&(tag==="Усі"||(l.tags||[]).indexOf(tag)>-1)});
-  box.innerHTML=r.length?r.map(function(l,i){return '<div class="les" style="animation-delay:'+Math.min(i,8)*.04+'s" data-id="'+esc(l.id)+'"><small>'+esc(dayLabel(l.starts_at))+'</small><b>'+esc(l.topic||"Заняття")+'</b>'+(l.grammar?'<p>'+esc(l.grammar)+'</p>':'')+((l.tags||[]).length?'<div class="tags">'+l.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div>':'')+'</div>'}).join(""):'<div class="empty">Нічого не знайдено</div>';
+  box.innerHTML=r.length?r.map(function(l,i){return '<div class="les" style="animation-delay:'+Math.min(i,8)*.04+'s" data-id="'+esc(l.id)+'"><small>'+esc(dayLabel(l.starts_at))+'</small><b>'+esc(l.topic||"Заняття")+'</b>'+(l.grammar?'<p>'+esc(l.grammar)+'</p>':'')+((l.tags||[]).length?'<div class="tags">'+l.tags.map(function(t){return '<span class="tag tc'+(Math.abs(String(t).split("").reduce(function(a,c){return a+c.charCodeAt(0)},0))%3)+'">'+esc(t)+'</span>'}).join("")+'</div>':'')+'</div>'}).join(""):'<div class="empty">Нічого не знайдено</div>';
 }
 function bindLessons(){
   if(!$("lessons"))return;
@@ -433,7 +483,7 @@ function dots(w){var n=Math.min(w.streak||0,3),s="";for(var i=0;i<3;i++)s+=i<n?"
 function initQueue(){Q=(D.words||[]).filter(function(w){return !w.known&&!doneToday(w)}).slice(0,10);TOTAL=Q.length}
 function remaining(){return Q.filter(function(w){return !w.known&&!doneToday(w)})}
 function wordsHtml(){
-  return '<h1 class="t">Слова</h1><a class="btn" style="display:block;text-align:center;text-decoration:none;margin:0 0 12px" href="../trainer/?code='+encodeURIComponent(CODE)+'">Тренуватися в тренажері</a><div class="tabs" id="wtabs"><button data-w="learn" class="on">Вчу</button><button data-w="dict">Словник</button></div><div id="wlearn"></div><div id="wdict" hidden></div>';
+  return '<h1 class="t">Слова</h1><a class="btn pri" style="display:flex;text-decoration:none;margin:0 0 12px" href="../trainer/?code='+encodeURIComponent(CODE)+'">Тренуватися в тренажері</a><div class="tabs" id="wtabs"><button data-w="learn" class="on">Вчу</button><button data-w="dict">Словник</button></div><div id="wlearn"></div><div id="wdict" hidden></div>';
 }
 function updateCounts(){
   var k=(D.words||[]).filter(function(w){return w.known}).length;
@@ -528,7 +578,7 @@ function renderDict(force){
   var h='<div class="sr">'+IC.search+'<input id="dq" type="search" placeholder="Знайти слово" value="'+esc(prevQ)+'"></div>';
   h+='<div class="chips"><button class="chip'+(dictSt==="all"?" on":"")+'" data-s="all">Усі</button><button class="chip'+(dictSt==="learn"?" on":"")+'" data-s="learn">Вчу</button><button class="chip'+(dictSt==="known"?" on":"")+'" data-s="known">Вивчено</button>'+(dictLes?'<button class="chip on" id="clr">Урок: '+esc((lessonById(dictLes)||{}).topic||"…")+' ✕</button>':'')+'</div>';
   h+=list.map(function(w){var L=w.lesson_id?lessonById(w.lesson_id):null;
-    return '<div class="dw"><div class="t"><b>'+esc(w.en)+'</b> <span>· '+esc(w.uk)+'</span>'+(w.example?'<i>'+esc(w.example)+'</i>':'')+'<em class="lbl">'+(L?"з уроку: "+esc(L.topic||dayLabel(L.starts_at)):(w.lesson_id?"з уроку":"додано мною"))+'</em></div><button class="sp s" data-sp="'+esc(w.id)+'" aria-label="Вимова">'+IC.spk+'</button>'+(w.added_by==="student"?'<button class="sp s del" data-del="'+esc(w.id)+'" aria-label="Видалити слово">✕</button>':'')+'<span class="pill">'+(w.known?"вивчено":dots(w))+'</span></div>'}).join("")||'<div class="empty">'+((D.words||[]).length?"Нічого не знайдено":"Тут з'являться слова з уроків і ті, що додаси ти.")+'</div>';
+    return '<div class="dw '+(w.known?'k':((w.streak||0)>0?'l':'n'))+'"><div class="t"><b>'+esc(w.en)+'</b> <span>· '+esc(w.uk)+'</span>'+(w.example?'<i>'+esc(w.example)+'</i>':'')+'<em class="lbl">'+(L?"з уроку: "+esc(L.topic||dayLabel(L.starts_at)):(w.lesson_id?"з уроку":"додано мною"))+'</em></div><button class="sp s" data-sp="'+esc(w.id)+'" aria-label="Вимова">'+IC.spk+'</button>'+(w.added_by==="student"?'<button class="sp s del" data-del="'+esc(w.id)+'" aria-label="Видалити слово">✕</button>':'')+'<span class="pill">'+(w.known?"🌳 вивчено":((w.streak||0)>0?"🌿 ":"🌱 ")+dots(w))+'</span></div>'}).join("")||'<div class="empty">'+((D.words||[]).length?"Нічого не знайдено":"Тут з'являться слова з уроків і ті, що додаси ти.")+'</div>';
   h+='<div class="add" style="margin-top:12px"><button class="btn" id="addb" style="width:100%">＋ Додати своє слово</button><div id="addf" hidden style="margin-top:10px"><input id="aen" maxlength="80" placeholder="Слово або фраза (English)"><input id="auk" maxlength="120" placeholder="Переклад (підставиться сам, можна виправити)"><input id="aex" maxlength="200" placeholder="Приклад або питання з цим словом (необов\'язково)"><button class="btn pri" id="asave" style="width:100%">Додати</button></div></div>';
   var open=$("addf")&&!$("addf").hidden,sv=$("aen")?[$("aen").value,$("auk").value,$("aex").value,$("auk").dataset.m]:null;
   $("wdict").innerHTML=h;
@@ -572,14 +622,14 @@ document.addEventListener("keydown",function(e){
 });
 /* ----- оплата ----- */
 function payHtml(){
-  var s=D.student||{},pk=D.packages||[],h='<h1 class="t">Оплата</h1>';
+  var s=D.student||{},pk=D.packages||[],h='<h1 class="t">Оплата 💳</h1>';
   h+='<div class="card">'+(pk.length?(function(p){
     var r='<div class="pr"><span>Остання оплата</span><span>'+esc(fmt(p.purchased_at+"T12:00:00Z",{day:"numeric",month:"long",year:"numeric"}))+'</span></div>';
     r+='<div class="pr"><span>Пакет</span><span>'+esc(p.lessons_count)+' '+plural(p.lessons_count,"заняття","заняття","занять")+' · '+esc(Number(p.total_price).toLocaleString("uk-UA"))+' грн</span></div>';
-    r+='<div class="pr"><span>Статус</span><span class="pill'+(p.paid_at?"":" w")+'">'+(p.paid_at?"оплачено":"очікує оплати")+'</span></div>';
+    r+='<div class="pr"><span>Статус</span><span class="pill'+(p.paid_at?" ok":" w")+'">'+(p.paid_at?"✓ оплачено":"⏳ очікує оплати")+'</span></div>';
     return r})(pk[0]):'<div class="empty">Тут буде остання оплата.</div>')+'</div>';
   if(s.payment_details||s.payment_url){
-    h+='<div class="card req" style="margin-top:12px"><b>Як оплатити</b>';
+    h+='<div class="card req" style="margin-top:12px"><b>💳 Як оплатити</b>';
     if(s.payment_details)h+='<code>'+esc(s.payment_details)+'</code>';
     h+='<div class="btns">'+(s.payment_details?'<button class="btn pri" id="copy">'+IC.copy+' Скопіювати реквізити</button>':'')+(ibanOf(s.payment_details)?'<button class="btn" id="copyiban">'+IC.copy+' Скопіювати IBAN</button>':'')+(s.payment_url?'<a class="btn'+(s.payment_details?'':' pri')+'" href="'+safeUrl(s.payment_url)+'" target="_blank" rel="noopener noreferrer">Оплатити за посиланням ↗</a>':'')+'</div></div>';
   }
@@ -630,8 +680,8 @@ function openWotd(){
   var h='<small>Слово дня</small><div class="wdrow"><h3>'+esc(WD.en)+'</h3><button class="sp" id="wdSay" aria-label="Вимова">'+IC.spk+'</button></div>';
   if(WD.ipa||WD.pos)h+='<p>'+esc([WD.ipa,WD.pos].filter(Boolean).join(" · "))+'</p>';
   h+='<div class="wdtr">'+esc(WD.uk||"")+'</div>';
-  if(WD.def_en||WD.def_uk)h+='<div class="blk"><small>Що це</small>'+esc(WD.def_en||"")+(WD.def_uk?"\n"+esc(WD.def_uk):"")+'</div>';
-  if(WD.ex_en)h+='<div class="blk"><small>Приклад</small>'+esc(WD.ex_en)+(WD.ex_uk?"\n"+esc(WD.ex_uk):"")+'</div>';
+  if(WD.def_en||WD.def_uk)h+='<div class="blk i"><small>💡 Що це</small>'+esc(WD.def_en||"")+(WD.def_uk?"\n"+esc(WD.def_uk):"")+'</div>';
+  if(WD.ex_en)h+='<div class="blk i"><small>✏️ Приклад</small>'+esc(WD.ex_en)+(WD.ex_uk?"\n"+esc(WD.ex_uk):"")+'</div>';
   if(known)h+='<div class="wdok">Це слово вже вивчене ✓</div>';
   else h+='<div class="btns" style="margin-top:6px">'+(inD?'':'<button class="btn pri" id="wdAdd">Додати до словника</button>')+'<button class="btn'+(inD?' pri':'')+'" id="wdKnow">Вже знаю ✓</button></div>';
   $("sBody").innerHTML=h;
