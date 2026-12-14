@@ -3399,7 +3399,7 @@
     }, icon(dark ? 'sun' : 'moon')));
     if (withTools) tools.append(h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Вийти', onclick: signOut }, icon('out'), h('span', { text: 'Вийти' })));
     var cur = S.route.name === 'student' || S.route.name === 'summaries' ? 'students' : S.route.name;
-    var nav = withTools ? h('nav', { class: 'nav', 'aria-label': 'Розділи' }, [['home', 'Головна', '#/'], ['schedule', 'Розклад', '#/schedule'], ['students', 'Учні', '#/students'], ['payments', 'Оплати', '#/payments'], ['expenses', 'Витрати', '#/expenses'], ['stats', 'Статистика', '#/stats'], ['settings', 'Налаштування', '#/settings']].map(function (n) {
+    var nav = withTools ? h('nav', { class: 'nav', 'aria-label': 'Розділи' }, [['home', 'Головна', '#/'], ['schedule', 'Розклад', '#/schedule'], ['students', 'Учні', '#/students'], ['payments', 'Оплати', '#/payments'], ['expenses', 'Витрати', '#/expenses'], ['stats', 'Статистика', '#/stats'], ['settings', 'Налаштування', '#/settings'], ['winter', 'Winter Challenge', 'winter/teacher.html']].map(function (n) {
       return h('a', { href: n[2], 'aria-current': cur === n[0] ? 'page' : null, text: n[1] });
     })) : null;
     return h('header', { class: 'topbar' }, h('div', { class: 'brand', text: 'Мій CRM' }), nav, tools);
@@ -3454,7 +3454,7 @@
   function bottomNav() {
     var cur = S.route.name === 'student' || S.route.name === 'summaries' ? 'students' : S.route.name;
     var main = [['home', 'Головна', '#/'], ['schedule', 'Розклад', '#/schedule'], ['students', 'Учні', '#/students'], ['payments', 'Оплати', '#/payments']];
-    var more = [['expenses', 'Витрати', '#/expenses'], ['stats', 'Статистика', '#/stats'], ['settings', 'Налаштування', '#/settings']];
+    var more = [['expenses', 'Витрати', '#/expenses'], ['stats', 'Статистика', '#/stats'], ['settings', 'Налаштування', '#/settings'], ['winter', 'Winter Challenge', 'winter/teacher.html']];
     var moreActive = more.some(function (n) { return n[0] === cur; });
     return h('nav', { class: 'bottom-nav', 'aria-label': 'Розділи' },
       main.map(function (n) { return h('a', { class: 'bn-item', href: n[2], 'aria-current': cur === n[0] ? 'page' : null, text: n[1] }); }),
