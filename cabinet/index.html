@@ -350,7 +350,7 @@ var HOLIDAY={
     back:"2027-01-04"                           // повертаюсь до занять
   },
   note:[
-    "Уроки, які випадають на цей час, переносимо: напиши мені, коли тобі зручно.",
+    "Уроки, які випадають на цей час, автоматично переносяться на ті самі дні тижня. Це просто пауза: з 4 січня все відновлюється так, як було.",
     "Термін пакета продовжується на час перерви, тож ніщо не пропаде.",
     "Якщо тобі потрібен урок 24 або 25 грудня, напиши мені, домовимось."
   ],
@@ -896,14 +896,14 @@ function wcBlock(){
  var started=todayUTC()>=WCH.start,u=WCH.url+"&code="+encodeURIComponent(CODE);
  var tr='<div class="wct2">'+wcMini().replace(/<a class="xmini"[^>]*>/,'<div class="xmini">').replace('</a>','</div>')+'</div>';
  var btn=started?'<a class="btn pri wcb" href="'+esc(u)+'">'+(WCH.done>0?'Продовжити':'Відкрити Winter Challenge')+'</a>':'<button class="btn pri wcb soon" type="button" disabled>Старт '+esc(ukDate(WCH.start))+'</button>';
- return '<div class="wcbox" id="wcbox">'+tr+'<div class="wcm"><b>Winter Challenge</b><span>'+(started?'Виконано '+WCH.done+' з '+WCH.total:'10 коротких завдань англійською. Старт '+esc(ukDate(WCH.start)))+'</span></div>'+btn+'</div>';
+ return '<div class="wcbox" id="wcbox">'+tr+'<div class="wcm"><b>Winter Challenge</b><span>'+(started?'Виконано '+WCH.done+' з '+WCH.total:'Виконуй завдання, збирай іграшки й прикрашай свою ялинку. Старт '+esc(ukDate(WCH.start)))+'</span></div>'+btn+'</div>';
 }
 function openHoliday(){
   var v=HOLIDAY.vacation,first=!holSeen();
   var notice='<p>З '+esc(ukDate(v.from))+' по '+esc(ukDate(v.to))+' включно занять не буде. Повертаюсь '+esc(ukDate(v.back))+'.</p>'+HOLIDAY.note.map(function(t){return '<p class="xn">'+esc(t)+'</p>'}).join("");
   var wc=wcBlock(),chal='<div class="xh">Зимовий челендж <span id="xcnt"></span></div><div class="pkbar"><u id="xpb" style="width:0"></u></div><div id="xlist" style="margin-top:12px"></div><div class="xdone" id="xfin" hidden>Усе виконано, молодець! ✨</div>';
   var h;
-  if(first)h='<small>Канікули</small><h3>Привіт! Я йду відпочивати</h3><p>Щоб англійська не охолола, тримай Winter Challenge: 10 коротких завдань на канікули.</p>'+wc+'<div class="xh">Про канікули</div>'+notice;
+  if(first)h='<small>Канікули</small><h3>Привіт! Я йду відпочивати</h3><p>Щоб англійська не охолола, тримай Winter Challenge: 10 коротких завдань на канікули. Виконуй їх, збирай іграшки й прикрашай свою святкову ялинку.</p>'+wc+'<div class="xh">Про канікули</div>'+notice;
   else h='<small>Канікули</small><h3>Зимовий челендж ❄</h3><p>Повертаємось до занять '+esc(ukDate(v.back))+'.</p>'+wc+'<div class="xh">Про канікули</div>'+notice;
   $("sBody").innerHTML=h;
   
