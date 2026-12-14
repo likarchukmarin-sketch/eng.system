@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Winter Challenge · для викладача</title>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('crm-theme')}catch(e){}
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.setAttribute('data-theme',d?'dark':'light')})();
+</script>
+<style>
+@font-face{font-family:"KyivType Sans";src:url("../fonts/KyivTypeSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"KyivType Sans";src:url("../fonts/KyivTypeSans-Medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"KyivType Serif";src:url("../fonts/KyivTypeSerif-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"KyivType Serif";src:url("../fonts/KyivTypeSerif-Medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
+:root{--bg:#F2EDE4;--surface:#FAF7F1;--surface-2:#E9E3D7;--ink:#2A2E29;--muted:#686E65;--line:#D9D2C4;--green:#587562;--green-deep:#3E5646;--green-soft:#DCE5DB;--on-green:#fff;--lilac-soft:#E6E0EE;--danger:#D4162E;--danger-soft:#FBE3E5;--warn:#8A6A1E;--warn-soft:#F3E8CC;--serif:"KyivType Serif","Georgia",serif;--sans:"KyivType Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=dark]{--bg:#1B201C;--surface:#242A25;--surface-2:#2D342E;--ink:#E9E6DE;--muted:#A2A99F;--line:#38403A;--green:#8FAF95;--green-deep:#A9C6AE;--green-soft:#2B3A2F;--on-green:#15201A;--lilac-soft:#342F3F;--danger:#FF6B6B;--danger-soft:#3E2528;--warn:#E3C16F;--warn-soft:#3A3220}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 80px}
+h1{font:500 1.9rem/1.15 var(--serif);margin:6px 0 4px}h2{font:500 1.25rem var(--serif);margin:0}
+.sub{color:var(--muted);margin:0 0 14px}a{color:var(--green-deep)}
+.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--green);color:var(--on-green);border-color:transparent}.btn.sm{min-height:36px;padding:0 12px;font-size:.9rem}.btn.dg{color:var(--danger)}
+.btn[disabled]{opacity:.5;cursor:default}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.person{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.person:hover{background:var(--surface-2)}.prow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.nm{font:500 1.15rem var(--serif)}.meta{color:var(--muted);font-size:.9rem;margin-top:2px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;background:var(--green-soft);color:var(--green-deep);margin-left:6px}
+.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.off{background:var(--surface-2);color:var(--muted)}.pill.l{background:var(--lilac-soft)}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.days{display:grid;gap:8px;margin:12px 0}
+details.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.day summary{min-height:48px;display:flex;flex-wrap:wrap;padding:8px 0;align-items:center;gap:6px 10px;cursor:pointer;list-style:none}
+details.day summary::-webkit-details-marker{display:none}.dn{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;background:var(--surface-2);flex:none}
+.dn.ok{background:var(--green);color:var(--on-green)}.dt{flex:1;min-width:120px}.pill,.meta{white-space:nowrap}.person .meta{white-space:normal}.dbody{padding:2px 0 14px}
+.ans{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.ans small{display:block;color:var(--muted);margin-bottom:3px}.ans div{white-space:pre-wrap;word-break:break-word}
+textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}textarea{min-height:90px;resize:vertical}
+label.row{display:flex;align-items:center;gap:10px;min-height:44px}input[type=checkbox]{width:22px;height:22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{font:inherit;min-height:40px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}.seg button.on{background:var(--green);color:var(--on-green)}
+.msg{padding:12px 14px;border-radius:12px;margin:10px 0;background:var(--warn-soft);color:var(--warn)}.msg.err{background:var(--danger-soft);color:var(--danger)}
+.ok{color:var(--green-deep);font-size:.9rem;margin-left:8px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.back{background:none;border:0;font:inherit;color:var(--green-deep);cursor:pointer;min-height:44px;padding:0}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}.sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 26px}
+.link{word-break:break-all;font-size:.82rem;color:var(--muted);margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="sub">Завантаження…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+var CFG={url:'https://sjipzqhldjfrjcwunzez.supabase.co',key:'sb_publishable_YxHoX0rwCnE5yLZE_8H1Sg_yCFJggcr'};
+var TITLES=['My Winter Bucket List','Movie Night','Coffee Shop Challenge','Winter Style','Crack the Code','Lost in Translation','Music Detective','A Letter to Future Me','Would You Rather?','Final Mission','Золота зірка (бонус)'];
+var DATES=['24 грудня','25 грудня','26 грудня','27 грудня','28 грудня','29 грудня','30 грудня','31 грудня','1 січня','2 січня','3 січня'];
+var LAB={"1|b1":["Частина 2. My Winter Bucket List","Напиши 3 пункти. Приклад: «I’d like to visit a new café because I love hot chocolate.»","Твій список (3 пункти)"],"1|b2":["Частина 3. One big wish","What is one thing you really want to do this winter? Why?","Твоя відповідь"],"2|t":["Частина 3. Your turn","How do you decorate your home for winter? Write 3 sentences.","Твоя відповідь"],"3|r0":["Частина 2. At the counter","Barista: Hi! What would you like?","Твоя відповідь"],"3|r1":["Частина 2. At the counter","Barista: Would you like anything to eat?","Твоя відповідь"],"3|r2":["Частина 2. At the counter","Barista: For here or to go?","Твоя відповідь"],"3|r3":["Частина 2. At the counter","Barista: That’s … hryvnias. Anything else?","Твоя відповідь"],"3|drink":["Частина 1. Your order","Drink (UAH)",""],"3|food":["Частина 1. Your order","Something sweet (UAH)",""],"4|s0":["Частина 2. What to wear?","1. A walk in the snow","Що ти одягнеш і чому?"],"4|s1":["Частина 2. What to wear?","2. A café with friends","Що ти одягнеш і чому?"],"4|fav":["Частина 3. My favourite winter item","2 речення про улюблену зимову річ.","Твоя відповідь"],"6|h":["Частина 2. Help Alex","Alex asks: “Where is my train?” Answer in 2–3 sentences.","Твоя відповідь"],"6|s0":["Частина 3. What do you say?","1. You don’t know where the platform is.","Що скажеш"],"6|s1":["Частина 3. What do you say?","2. You don’t understand the speaker.","Що скажеш"],"6|s2":["Частина 3. What do you say?","3. You want to buy a ticket.","Що скажеш"],"7|o":["Частина 3. Mood and opinion","Do you like this song? Why? How does it make you feel?","Твоя відповідь"],"7|fav":["Частина 3. Mood and opinion","За бажанням: твоя улюблена зимова пісня (назва і чому).","Необов’язково"],"7|mood":["Частина 3. Mood and opinion","What is the mood of the song?",""],"8|w":["Частина 1. My year in three words","Три слова про 2026 рік.","Три слова"],"8|p":["Частина 1. My year in three words","One thing I’m proud of this year is…","Твоя відповідь"],"8|l1":["Частина 2. The letter","Dear me,","Right now, I…"],"8|l2":["Частина 2. The letter","Dear me,","This year, I…"],"8|l3":["Частина 2. The letter","Dear me,","Next year, I want to…"],"8|l4":["Частина 2. The letter","Dear me,","I hope…"],"8|g":["Частина 3. Three goals","Three goals for next year. One about English. Start with “I want to…”","Твої три цілі"],"9|e0":["Частина 1. Choose and explain","Would you rather…","Чому?"],"9|e1":["Частина 1. Choose and explain","Would you rather…","Чому?"],"9|e2":["Частина 1. Choose and explain","Would you rather…","Чому?"],"9|e3":["Частина 1. Choose and explain","Would you rather…","Чому?"],"9|own":["Частина 2. Your own question","Write your own “Would you rather…?” question for Marina.","Твоє питання"],"9|c0":["Частина 1. Choose and explain","Would you rather…",""],"9|c1":["Частина 1. Choose and explain","Would you rather…",""],"9|c2":["Частина 1. Choose and explain","Would you rather…",""],"9|c3":["Частина 1. Choose and explain","Would you rather…",""],"10|plan":["Частина 1. Plan a day in Winter Town","Write one sentence about each place.","Твої речення"],"10|nw":["Частина 2. My new words","Write 3 words or phrases you learned in the challenge.","Три слова"],"10|f1":["Частина 3. Reflection","What was your favourite mission?","Відповідь"],"10|f2":["Частина 3. Reflection","What was difficult?","Відповідь"],"10|f3":["Частина 3. Reflection","What are you proud of?","Відповідь"],"3|r4":["Частина 2. At the counter","Barista: For here or to go?","Твоя відповідь"],"3|r5":["Частина 2. At the counter","Barista: That’ll be … hryvnias. Cash or card?","Твоя відповідь"],"3|milk":["Частина 1. Your order","Milk",""],"4|s2":["Частина 2. What to wear?","3. An online meeting from a cold cottage","Що ти одягнеш і чому?"],"5|ex":["Одне пояснення","Explain in one sentence: what is the difference between ‘I’m going to learn skiing’ and ‘I’ll learn skiing’?","Твоя відповідь"],"8|letter":["Частина 2. The letter","Think about: What is important in your life right now? What do you want to change or improve? What do you want to remember about this winter","Dear me, … (80–120 слів)"],"9|e4":["Частина 1. Choose and explain","Would you rather…","Чому?"],"9|c4":["Частина 1. Choose and explain","Would you rather…",""],"10|rain":["Частина 1. Plan a day in Winter Town","And one tip for bad weather: If it rains / snows…","Порада на поганий день"],"10|f4":["Частина 3. Reflection","Which mission was the most useful for your English, and why?","Відповідь"],"10|f5":["Частина 3. Reflection","What would you do differently?","Відповідь"]};
+var sb,S={view:'list',list:[],students:[],sel:null,subs:{},busy:false,flash:''};
+var app=document.getElementById('app');
+function h(tag,attrs){var e=document.createElement(tag);attrs=attrs||{};for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else if(k.slice(0,2)==='on')e[k]=attrs[k];else if(attrs[k]!==false&&attrs[k]!=null)e.setAttribute(k,attrs[k])}
+for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c))c.forEach(function(x){if(x)e.append(x)});else e.append(c)}return e}
+function fmtDT(s){if(!s)return '—';var d=new Date(s);return d.toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function msg(t,err){return h('div',{class:'msg'+(err?' err':''),text:t})}
+function draw(nodes){app.replaceChildren.apply(app,nodes.filter(Boolean))}
+function cabUrl(code){return new URL('../cabinet/index.html?code='+encodeURIComponent(code),location.href).href}
+
+async function boot(){
+  if(!window.supabase){draw([h('h1',{text:'Winter Challenge'}),msg('Не завантажилась бібліотека бази. Перевір інтернет і онови сторінку.',true)]);return}
+  sb=window.supabase.createClient(CFG.url,CFG.key);
+  var r=await sb.auth.getSession();
+  if(!r.data||!r.data.session){draw([h('h1',{text:'Winter Challenge'}),h('p',{class:'sub',text:'Для викладача'}),msg('Спочатку увійди в CRM у цьому ж браузері, потім онови цю сторінку.'),h('a',{class:'btn pri',href:'../index.html',style:'display:inline-flex;align-items:center;text-decoration:none',text:'Відкрити CRM'})]);return}
+  await loadList();
+}
+async function loadList(){
+  var a=await sb.rpc('winter_summary');
+  if(a.error||a.data==null){draw([h('h1',{text:'Winter Challenge'}),msg(a.error?'Не вдалось завантажити: '+a.error.message:'Цей акаунт не має доступу. Увійди в CRM під своєю поштою.',true)]);return}
+  S.list=a.data;S.view='list';renderList();
+}
+function renderList(){
+  var top=h('div',{class:'top'},h('div',{},h('h1',{text:'Winter Challenge'}),h('p',{class:'sub',text:'Учасники й відповіді'})),h('button',{class:'btn pri',text:'+ Додати учасника',onclick:openAdd}));
+  var items=S.list.map(function(p){
+    var pct=Math.round(p.done_count/10*100);
+    return h('button',{class:'person',onclick:function(){openStudent(p.student_id)}},
+      h('div',{class:'prow'},h('span',{class:'nm',text:p.name}),h('span',{},
+        p.enabled?null:h('span',{class:'pill off',text:'вимкнено'}),
+        p.uncommented>0?h('span',{class:'pill w',text:'без коментаря: '+p.uncommented}):null,
+        h('span',{class:'pill',text:'Рівень '+p.level}))),
+      h('div',{class:'meta',text:'Виконано '+p.done_count+' з 10'+(p.bonus_done?' · бонус є':'')+' · остання активність: '+fmtDT(p.last_activity)}),
+      h('div',{class:'bar'},h('i',{style:'width:'+pct+'%'})));
+  });
+  draw([top,S.flash?msg(S.flash):null].concat(items.length?items:[h('div',{class:'empty',text:'Поки що немає учасників. Натисни «Додати учасника».'})]));
+  S.flash='';
+}
+async function openAdd(){
+  var r=await sb.from('students').select('id,name,status,cabinet_enabled').order('name');
+  if(r.error){alert('Не вдалось завантажити учнів: '+r.error.message);return}
+  var inIds={};S.list.forEach(function(p){inIds[p.student_id]=1});
+  var cand=r.data.filter(function(s){return !inIds[s.id]&&s.status!=='ended'});
+  var sel=h('select',{},cand.map(function(s){return h('option',{value:s.id,text:s.name+(s.cabinet_enabled?'':' (кабінет вимкнено)')})}));
+  var lv=h('select',{},h('option',{value:'A',text:'A (A1–A2): підказки й переклад'}),h('option',{value:'B',text:'B (B1–B2): вільніше'}));
+  var note=h('p',{class:'sub',text:''});var sh;
+  var go=h('button',{class:'btn pri',text:'Додати',onclick:async function(){
+    var st=cand.filter(function(s){return s.id===sel.value})[0];if(!st)return;go.disabled=true;
+    var e=await sb.from('winter_participants').insert({student_id:st.id,enabled:true,level:lv.value});
+    if(e.error){note.textContent='Помилка: '+e.error.message;go.disabled=false;return}
+    if(!st.cabinet_enabled){var u=await sb.from('students').update({cabinet_enabled:true}).eq('id',st.id);if(u.error){note.textContent='Додано, але кабінет не вдалось увімкнути: '+u.error.message}}
+    sh.remove();S.flash=st.name+' додано. Посилання для учня: відкрий його картку.';await loadList()}});
+  sh=h('div',{class:'sheet',onclick:function(ev){if(ev.target===sh)sh.remove()}},h('div',{},h('h2',{text:'Додати учасника'}),
+    cand.length?h('div',{},h('p',{class:'sub',text:'Учень'}),sel,h('p',{class:'sub',text:'Рівень'}),lv,note,h('p',{class:'sub',text:'Якщо в нього вимкнений кабінет, я його ввімкну: без кабінету челендж не відкриється.'}),h('div',{style:'display:flex;gap:10px;margin-top:6px'},go,h('button',{class:'btn',text:'Скасувати',onclick:function(){sh.remove()}}))):h('div',{class:'empty',text:'Усі твої учні вже в челенджі.'})));
+  document.body.append(sh);
+}
+async function openStudent(id){
+  S.sel=id;S.view='student';draw([h('p',{class:'sub',text:'Завантаження…'})]);
+  var a=await Promise.all([sb.from('winter_participants').select('*').eq('student_id',id).maybeSingle(),sb.from('winter_submissions').select('*').eq('student_id',id).order('mission'),sb.from('students').select('id,name,access_code,cabinet_enabled').eq('id',id).maybeSingle()]);
+  if(a[0].error||a[1].error||a[2].error){draw([h('button',{class:'back',text:'‹ Назад',onclick:loadList}),msg('Помилка: '+((a[0].error||a[1].error||a[2].error).message),true)]);return}
+  S.p=a[0].data;S.st=a[2].data;S.subs={};(a[1].data||[]).forEach(function(r){S.subs[r.mission]=r});renderStudent();
+}
+function seg(opts,cur,fn){var d=h('div',{class:'seg'});opts.forEach(function(o){d.append(h('button',{class:cur===o[0]?'on':'',text:o[1],onclick:function(){fn(o[0])}}))});return d}
+async function patchP(patch,ok){var r=await sb.from('winter_participants').update(patch).eq('student_id',S.sel);if(r.error){alert('Не збереглось: '+r.error.message);return}Object.assign(S.p,patch);renderStudent(ok)}
+function answersOf(m,row){
+  var out=[];var A=row&&row.answers&&row.answers.ans?row.answers.ans:(row&&row.answers&&!row.answers.partok?row.answers:{});
+  Object.keys(A||{}).forEach(function(k){var v=A[k];if(v==null||v==='')return;if(typeof v==='object')v=JSON.stringify(v);
+    var l=LAB[m+'|'+k];var cap=l?(l[0]?l[0]+' · ':'')+(l[1]||l[2]||k):k;out.push(h('div',{class:'ans'},h('small',{text:cap}),h('div',{text:String(v)})))});
+  return out;
+}
+function renderStudent(flash){
+  var p=S.p,st=S.st;if(!p){loadList();return}
+  var link=st&&st.access_code?cabUrl(st.access_code):'';
+  var head=h('div',{},h('button',{class:'back',text:'‹ Усі учасники',onclick:loadList}),h('h1',{text:st?st.name:'Учень'}),flash?msg(flash):null);
+  var ctl=h('div',{class:'card'},
+    h('p',{class:'sub',style:'margin:0 0 6px',text:'Рівень'}),seg([['A','A (A1–A2)'],['B','B (B1–B2)']],p.level,function(v){patchP({level:v},'Рівень змінено на '+v)}),
+    h('label',{class:'row'},h('input',{type:'checkbox',checked:p.enabled?'checked':null,onchange:function(ev){patchP({enabled:ev.target.checked},ev.target.checked?'Участь увімкнено':'Участь вимкнено')}}),h('span',{text:'Бере участь у челенджі'})),
+    h('label',{class:'row'},h('input',{type:'checkbox',checked:p.test_mode?'checked':null,onchange:function(ev){patchP({test_mode:ev.target.checked},ev.target.checked?'Тест-режим: усі дні відкриті':'Тест-режим вимкнено')}}),h('span',{text:'Тест-режим (усі дні відкриті, для перевірки)'})),
+    link?h('div',{},h('div',{class:'link',text:st.cabinet_enabled?'Посилання на кабінет учня:':'Кабінет учня вимкнений, посилання не працюватиме.'}),h('button',{class:'btn sm',text:'Скопіювати посилання',onclick:function(ev){navigator.clipboard.writeText(link).then(function(){ev.target.textContent='Скопійовано'},function(){prompt('Скопіюй посилання:',link)})}})):null);
+  var days=h('div',{class:'days'});
+  for(var m=1;m<=11;m++)(function(m){
+    var row=S.subs[m],done=row&&row.done,ans=answersOf(m,row);
+    var cm=h('textarea',{placeholder:'Твій коментар учню. Він побачить його під завданням.'});cm.value=row&&row.teacher_comment||'';
+    var sv=h('button',{class:'btn pri sm',text:'Зберегти коментар',onclick:async function(){
+      var r=await sb.from('winter_submissions').update({teacher_comment:cm.value.trim()||null,comment_at:new Date().toISOString()}).eq('student_id',S.sel).eq('mission',m);
+      if(r.error){alert('Не збереглось: '+r.error.message);return}row.teacher_comment=cm.value.trim()||null;st2.textContent='Збережено'}});
+    var st2=h('span',{class:'ok'});
+    var kids=row?[done?null:h('p',{class:'sub',text:'Ще не завершено, відповіді чернеткою.'})].concat(ans.length?ans:[h('p',{class:'sub',text:'Відповідей поки немає.'})],[row.pick?h('p',{class:'sub',text:'Обрана прикраса: '+row.pick}):null,cm,h('div',{style:'margin-top:8px'},sv,st2)]):[h('p',{class:'sub',text:'Учень ще не відкривав цей день.'})];
+    var body=h('div',{class:'dbody'},kids);
+    var d=h('details',{class:'day'},h('summary',{},h('span',{class:'dn'+(done?' ok':''),text:done?'✓':m}),h('span',{class:'dt',text:TITLES[m-1]}),h('span',{class:'meta',text:DATES[m-1]}),row&&done&&!row.teacher_comment?h('span',{class:'pill w',text:'без коментаря'}):null),body);
+    days.append(d)})(m);
+  draw([head,ctl,days]);
+}
+boot();
+})();
+</script>
+</body>
+</html>
