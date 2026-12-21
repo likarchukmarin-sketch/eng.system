@@ -556,7 +556,7 @@ function say(t){if(!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthe
 var Q=[],TOTAL=0,flip=false,wmode="learn",dictLes=null,dictSt="all",pending=null,busy=false;
 function doneToday(w){return w.last_correct_on===todayUTC()}
 function dots(w){var n=Math.min(w.streak||0,3),s="";for(var i=0;i<3;i++)s+=i<n?"●":"○";return s}
-function initQueue(){Q=(D.words||[]).filter(function(w){return !w.known&&!doneToday(w)}).slice(0,10);TOTAL=Q.length}
+function initQueue(){var all=(D.words||[]).filter(function(w){return !w.known&&!doneToday(w)}),own=all.filter(function(w){return w.added_by==="student"}),oth=all.filter(function(w){return w.added_by!=="student"}),m=[];while(own.length||oth.length){if(own.length)m.push(own.shift());if(oth.length)m.push(oth.shift())}Q=m.slice(0,10);TOTAL=Q.length}
 function remaining(){return Q.filter(function(w){return !w.known&&!doneToday(w)})}
 function wordsHtml(){
   return '<h1 class="t">Слова</h1><a class="btn pri" style="display:flex;text-decoration:none;margin:0 0 12px" href="../trainer/?code='+encodeURIComponent(CODE)+'">Тренуватися в тренажері</a><div class="tabs" id="wtabs"><button data-w="learn" class="on">Вчу</button><button data-w="dict">Словник</button></div><div id="wlearn"></div><div id="wdict" hidden></div>';
