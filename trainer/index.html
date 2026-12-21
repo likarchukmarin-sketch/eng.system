@@ -797,7 +797,10 @@ function buildQueue({ cards, settings, stats, deck = null, hard = false, now = D
     .sort((a, b) => b.p - a.p).slice(0, revLeft).map(x => x.c);
   const eff = effectiveNewLimit(settings, stats);
   const newLeft = Math.max(0, eff.limit - (today.n || 0));
-  const fresh = pool.filter(c => !c.srs.seen).sort((a, b) => a.created - b.created).slice(0, newLeft);
+  const freshAll = pool.filter(c => !c.srs.seen).sort((a, b) => a.created - b.created);
+  const ownF = freshAll.filter(c => c.own), othF = freshAll.filter(c => !c.own), mixed = [];
+  while (ownF.length || othF.length) { if (ownF.length) mixed.push(ownF.shift()); if (othF.length) mixed.push(othF.shift()); }
+  const fresh = mixed.slice(0, newLeft);
   const ids = learn.map(c => c.id);
   const rq = reviews.slice(), nq = fresh.slice();
   let i = 0;
@@ -999,6 +1002,7 @@ function applyServer(data) {
     if (l && !decks.has(deckId)) decks.set(deckId, { id: deckId, name: (fmtLessonDate(l.starts_at) + (l.topic ? ' · ' + String(l.topic).slice(0, 50) : '')).trim() || 'Заняття' });
     const ex = w.example ? [{ en: String(w.example), uk: '' }] : [];
     const c = sanitizeCard({ id: w.id, en: w.en, uk: w.uk, ex, deck: deckId, srs: w.srs || undefined, h: w.h || [], created: Date.now() });
+    c.own = w.added_by === 'student';
     cards.set(c.id, c);
   }
   App.cards = cards;
